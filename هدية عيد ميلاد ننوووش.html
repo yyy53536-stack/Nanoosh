@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>عيد ميلاد سعيد يا ننوووش 🎂</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-top: #ffffff;
+      --bg-bottom: #fff8fb;
+
+      --accent-soft: #fff0f6;
+      --accent-mid: #f6b8d1;
+      --accent-main: #e9a0bf;
+      --accent-deep: #bd648c;
+
+      --gold: #d6a7b9;
+
+      --text-main: #242126;
+      --text-soft: #777078;
+
+      --card-border: rgba(224, 153, 184, 0.32);
+      --glow-color: rgba(221, 151, 181, 0.17);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(249, 219, 233, 0.3), transparent 35%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 60%, #fff0f6 100%);
+      transition: background 0.45s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--card-border);
+      box-shadow:
+        0 18px 40px -20px var(--glow-color),
+        0 5px 16px rgba(0, 0, 0, 0.035);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Floating Background Sparkles */
+
+    .bg-floaters {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -36px;
+      animation: driftUp linear infinite;
+      opacity: 0;
+      user-select: none;
+      filter: grayscale(15%);
+    }
+
+    @keyframes driftUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-112vh) rotate(28deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Opening Gift Overlay */
+
+    #gift-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top, #ffffff 0%, #fff9fc 55%, #fceaf2 100%);
+      transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+    }
+
+    #gift-overlay.hidden-overlay {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gift-bounce {
+      animation: giftFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(-2deg); }
+    }
+
+    .gift-open-burst {
+      animation: giftPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes giftPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.2) rotate(-5deg); }
+      100% { transform: scale(0.85); opacity: 0; }
+    }
+
+    /* Candle Flame & Smoke */
+
+    .flame {
+      width: 14px;
+      height: 22px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #fff0c2 0%, #e9a0bf 55%, #bd648c 100%);
+      box-shadow:
+        0 0 14px rgba(233, 160, 191, 0.65),
+        0 0 28px rgba(246, 184, 209, 0.45);
+      animation: flicker 0.9s ease-in-out infinite alternate;
+      transform-origin: center bottom;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.08, 0.95) rotate(2deg); }
+    }
+
+    .candle-btn.blown .flame {
+      opacity: 0;
+      transform: scale(0.1);
+      pointer-events: none;
+    }
+
+    .smoke-puff {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(148, 143, 151, 0.65);
+      pointer-events: none;
+      animation: smokeRise 0.95s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translate(-50%, 0) scale(0.5); opacity: 0.85; }
+      100% { transform: translate(-50%, -46px) scale(2.2); opacity: 0; }
+    }
+
+    /* Wish Balloons */
+
+    .balloon-stage {
+      position: relative;
+      height: 270px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff0f6 0%, rgba(255, 255, 255, 0.85) 100%);
+      border: 1.5px dashed var(--accent-mid);
+    }
+
+    .wish-balloon {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      border: none;
+      background: transparent;
+      padding: 4px;
+      animation: balloonBob 3.4s ease-in-out infinite;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .wish-balloon:active {
+      transform: scale(0.88);
+    }
+
+    .wish-balloon.popped {
+      transform: scale(1.55);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .balloon-body {
+      width: 54px;
+      height: 66px;
+      border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      position: relative;
+      box-shadow:
+        inset -8px -10px 16px rgba(0, 0, 0, 0.08),
+        inset 7px 9px 14px rgba(255, 255, 255, 0.7),
+        0 10px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .balloon-body::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 8px;
+      background: inherit;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    }
+
+    .balloon-string {
+      width: 1.5px;
+      height: 22px;
+      margin-top: 5px;
+      background: rgba(189, 100, 140, 0.35);
+    }
+
+    @keyframes balloonBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    /* Happiness Jar & Capsule Drop */
+
+    .jar-btn {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .jar-btn:active {
+      transform: scale(0.94);
+    }
+
+    .jar-shake {
+      animation: jarShake 0.48s ease-in-out;
+    }
+
+    @keyframes jarShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-8deg); }
+      40% { transform: rotate(8deg); }
+      60% { transform: rotate(-5deg); }
+      80% { transform: rotate(5deg); }
+    }
+
+    .capsule-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.25rem;
+      border-radius: 1.25rem;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%);
+      border: 2px solid var(--accent-mid);
+      box-shadow:
+        0 12px 26px -10px var(--glow-color),
+        0 0 16px var(--glow-color);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      animation: capsuleDrop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes capsuleDrop {
+      0% { transform: translateY(-22px) scale(0.76); opacity: 0; }
+      65% { transform: translateY(3px) scale(1.03); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .capsule-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-main), var(--accent-deep));
+      flex-shrink: 0;
+    }
+
+    /* Theme Button */
+
+    .theme-btn.active {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px var(--accent-main);
+    }
+
+    /* Buttons */
+
+    button {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent-deep);
+      outline-offset: 4px;
+    }
+
+    ::selection {
+      background: #f6c5d9;
+      color: #242126;
+    }
+  </style>
+</head>
+
+<body data-theme="pink">
+
+  <!-- Fullscreen Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Background -->
+  <div class="bg-floaters" id="bg-floaters"></div>
+
+  <!-- 1. Opening Gift Box -->
+  <div id="gift-overlay">
+    <div class="text-center px-6 max-w-sm">
+
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold mb-5 shadow-sm"
+           style="background:rgba(255,255,255,0.9); color:var(--accent-deep); border:1px solid var(--card-border);">
+        <span>🎀</span>
+        <span>مفاجأة صغيرة لعيد ميلادك</span>
+      </div>
+
+      <button id="open-gift-btn" type="button"
+              class="gift-bounce block mx-auto focus:outline-none cursor-pointer p-3"
+              aria-label="افتحي الهدية">
+
+        <svg class="w-40 h-40 drop-shadow-xl" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+          <ellipse cx="90" cy="158" rx="56" ry="11" fill="rgba(189,100,140,0.15)"/>
+
+          <rect x="34" y="76" width="112" height="78" rx="14"
+                fill="#ffffff" stroke="var(--accent-main)" stroke-width="4"/>
+
+          <rect x="36" y="78" width="108" height="74" rx="12"
+                fill="var(--accent-soft)" opacity="0.65"/>
+
+          <rect x="78" y="76" width="24" height="78"
+                fill="var(--accent-main)"/>
+
+          <rect x="34" y="108" width="112" height="18"
+                fill="var(--accent-mid)"/>
+
+          <rect x="26" y="54" width="128" height="28" rx="10"
+                fill="var(--accent-soft)" stroke="var(--accent-main)" stroke-width="4"/>
+
+          <rect x="76" y="54" width="28" height="28"
+                fill="var(--accent-main)"/>
+
+          <path d="M90 54C74 28 42 32 50 52C55 62 78 58 90 54Z"
+                fill="var(--accent-deep)"/>
+
+          <path d="M90 54C106 28 138 32 130 52C125 62 102 58 90 54Z"
+                fill="var(--accent-deep)"/>
+
+          <circle cx="90" cy="52" r="9"
+                  fill="#ffffff" stroke="var(--accent-deep)" stroke-width="2.5"/>
+
+        </svg>
+      </button>
+
+      <h1 class="text-2xl font-black mt-4 mb-2"
+          style="color:var(--text-main);">
+        عندك هدية يا ننوووش!
+      </h1>
+
+      <p class="text-sm font-semibold mb-5"
+         style="color:var(--text-soft);">
+        اضغطي على الصندوق عشان تفتحي المفاجأة ✨
+      </p>
+
+      <button id="open-gift-cta" type="button"
+              class="px-6 py-3 rounded-full text-sm font-extrabold text-white shadow-lg transition active:scale-95 cursor-pointer"
+              style="background:linear-gradient(135deg,#e9a0bf,#bd648c);">
+        افتحي الهدية 🎁
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content"
+        class="relative z-10 max-w-lg mx-auto px-4 pt-6 pb-20 space-y-6 opacity-0 translate-y-4 transition-all duration-700">
+
+    <!-- 2. Hero Greeting -->
+    <header class="glass-card rounded-[2rem] p-6 text-center relative overflow-hidden">
+
+      <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full opacity-40 blur-2xl"
+           style="background:var(--accent-mid);"></div>
+
+      <div class="absolute -bottom-8 -left-8 w-28 h-28 rounded-full opacity-40 blur-2xl"
+           style="background:var(--accent-main);"></div>
+
+      <div class="relative z-10">
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold mb-3"
+             style="background:var(--accent-soft);color:var(--accent-deep);">
+          <span>✨</span>
+          <span>يوم مميز لشخص مميز</span>
+          <span>✨</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-black leading-snug mb-2"
+            style="color:var(--text-main);">
+          عيد ميلاد سعيد يا ننوووش 🎂
+        </h1>
+
+        <p class="text-sm font-semibold leading-relaxed"
+           style="color:var(--text-soft);">
+          كل سنة وإنتي بألف خير وفرح وراحة بال 🌸
+          إن شاء الله هالسنة تكون أحلى سنة مرت عليكِ لحد هلأ!
+        </p>
+
+        <div class="mt-4 flex items-center justify-center gap-3 text-xl select-none">
+          <span>🎈</span><span>🎀</span><span>✨</span><span>🌸</span><span>🎉</span>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- 3. Interactive Birthday Cake -->
+    <section class="glass-card rounded-[2rem] p-6 text-center">
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-2"
+           style="background:var(--accent-soft);color:var(--accent-deep);">
+        <span>🕯️</span>
+        <span>تمنّي أمنية</span>
+      </div>
+
+      <h2 class="text-xl font-black mb-1" style="color:var(--text-main);">
+        طفي الشموع التلاتة!
+      </h2>
+
+      <p class="text-xs font-semibold mb-5" style="color:var(--text-soft);">
+        اضغطي على كل شمعة لتطفيها وتطلعلك رسالة حلوة
+      </p>
+
+      <div class="relative flex flex-col items-center pt-6 pb-2 select-none">
+
+        <div class="flex items-end justify-center gap-7 -mb-2 relative z-10">
+
+          <button type="button" class="candle-btn relative flex flex-col items-center cursor-pointer focus:outline-none p-2" aria-label="شمعة 1">
+            <div class="flame mb-1"></div>
+            <div class="w-1 h-2 rounded-full" style="background:#29252a;"></div>
+            <div class="w-3.5 h-12 rounded-t-md shadow-sm"
+                 style="background:repeating-linear-gradient(45deg,#fff,#fff 4px,var(--accent-mid) 4px,var(--accent-mid) 8px);border:1px solid var(--accent-main);"></div>
+          </button>
+
+          <button type="button" class="candle-btn relative flex flex-col items-center cursor-pointer focus:outline-none p-2" aria-label="شمعة 2">
+            <div class="flame mb-1"></div>
+            <div class="w-1 h-2 rounded-full" style="background:#29252a;"></div>
+            <div class="w-3.5 h-14 rounded-t-md shadow-sm"
+                 style="background:repeating-linear-gradient(45deg,#fff,#fff 4px,#e9a0bf 4px,#e9a0bf 8px);border:1px solid var(--accent-deep);"></div>
+          </button>
+
+          <button type="button" class="candle-btn relative flex flex-col items-center cursor-pointer focus:outline-none p-2" aria-label="شمعة 3">
+            <div class="flame mb-1"></div>
+            <div class="w-1 h-2 rounded-full" style="background:#29252a;"></div>
+            <div class="w-3.5 h-12 rounded-t-md shadow-sm"
+                 style="background:repeating-linear-gradient(45deg,#fff,#fff 4px,var(--accent-mid) 4px,var(--accent-mid) 8px);border:1px solid var(--accent-main);"></div>
+          </button>
+
+        </div>
+
+        <div class="w-44 h-12 rounded-t-2xl relative shadow-inner border-2"
+             style="background:linear-gradient(180deg,#fff 0%,var(--accent-soft) 100%);border-color:var(--accent-mid);">
+
+          <div class="flex justify-around px-2 -mt-1">
+            <span class="w-3 h-3 rounded-full" style="background:#e9a0bf;"></span>
+            <span class="w-3 h-3 rounded-full" style="background:#ffffff;border:1px solid #e9a0bf;"></span>
+            <span class="w-3 h-3 rounded-full" style="background:#bd648c;"></span>
+            <span class="w-3 h-3 rounded-full" style="background:#f6b8d1;"></span>
+          </div>
+        </div>
+
+        <div class="w-56 h-16 rounded-b-2xl rounded-t-md shadow-md border-2 flex items-center justify-center"
+             style="background:linear-gradient(180deg,#f6b8d1 0%,#bd648c 100%);border-color:#bd648c;">
+          <span class="text-white font-black text-sm tracking-wide">
+            Happy Birthday 🎀
+          </span>
+        </div>
+
+        <div class="w-64 h-3.5 rounded-full shadow-sm mt-1"
+             style="background:#f1e8ed;border:1px solid #e5d2dc;"></div>
+
+      </div>
+
+      <div id="cake-status"
+           class="mt-4 text-xs font-extrabold py-2.5 px-4 rounded-xl inline-block"
+           style="background:var(--accent-soft);color:var(--accent-deep);">
+        الشموع المشتعلة: <span id="candles-left">3</span> / 3
+      </div>
+
+      <div id="cake-wish-msg"
+           class="hidden mt-4 p-4 rounded-2xl text-sm font-bold leading-relaxed shadow-sm"
+           style="background:#fff;border:1.5px dashed var(--accent-main);color:var(--text-main);">
+        🎉 برافو يا ننوووش! إن شاء الله كل أمنية تمنيتيها اليوم تتحقق وأحلى من ما تتوقعي، وتضل هالسنة مليانة فرح وضحك وتوفيق!
+      </div>
+
+      <div class="mt-3">
+        <button id="relight-btn" type="button"
+                class="hidden px-4 py-2 rounded-full text-xs font-extrabold cursor-pointer transition active:scale-95"
+                style="background:var(--accent-soft);color:var(--accent-deep);border:1px solid var(--accent-mid);">
+          ولّعي الشموع من جديد 🔥
+        </button>
+      </div>
+
+    </section>
+
+    <!-- 4. Personal Message -->
+    <section class="glass-card rounded-[2rem] p-6 relative overflow-hidden">
+
+      <div class="absolute top-0 left-0 right-0 h-1.5"
+           style="background:linear-gradient(90deg,#ffffff,#f6b8d1,#bd648c,#f6b8d1,#ffffff);"></div>
+
+      <div class="flex items-center justify-center gap-2 mb-4">
+        <span class="text-xl">💌</span>
+        <h2 class="text-xl font-black" style="color:var(--text-main);">
+          كلمة من القلب بهاليوم الحلو
+        </h2>
+      </div>
+
+      <div class="rounded-2xl p-5 text-sm sm:text-[15px] leading-[2.05] font-medium space-y-3.5"
+           style="background:rgba(255,250,252,0.9);border:1.5px dashed var(--accent-mid);color:var(--text-main);">
+
+        <p>
+          يا <strong>ننوووش</strong>، كل عام وإنتي بألف خير 🌸
+        </p>
+
+        <p>
+          الصراحة حبيت أكتبلك هالسطور اليوم بعيد ميلادك من غير أي تكلّف، بس لأني جد مبسوط إني تعرفت عليكِ. من وقت ما صار بيناتنا حكي، وأنا ملاحظ قديش الجو بيتغيّر للأحلى لما بتشاركي بالكلام؛ هدوءك، لطافتك، وأسلوبك الرايق والذوق بيخلّوا أي محادثة معك مريحة وإلها طابع غير.
+        </p>
+
+        <p>
+          في ناس بتمرق بحياة الواحد مرور عادي، وفي ناس متلك حتى حضورها البسيط بيترك أثر لطيف وبيخلّي اليوم أخف وأروق. أنا فعلاً معجب بشخصيتك الفريدة، بعفويتك، وبإنك بتضلي على طبيعتك ورايقة حتى بأبسط تفاصيلك، وهاي شغلة مو كل الناس بتعرف تكونها.
+        </p>
+
+        <p>
+          بتمنالك سنة جديدة مليانة راحة بال ونجاح وتوفيق بكل خطوة بحياتك، وإن شاء الله كل شي بتسعي إلو وبتتمنيه يتحقق وأحلى مما تتخيلي. يا رب تضل الابتسامة رفيقتك، وأيامك الجاية كلها أخبار حلوة وذكريات بتنبسطي كل ما تتذكريها ✨
+        </p>
+
+        <p class="text-left font-extrabold pt-1" style="color:var(--accent-deep);">
+          عيد ميلاد سعيد يا ننوووش، وكل سنة وإنتي بألف خير 🎀🎉
+        </p>
+
+      </div>
+    </section>
+
+    <!-- 5. Wish Balloons -->
+    <section class="glass-card rounded-[2rem] p-6">
+
+      <div class="text-center mb-4">
+
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-2"
+             style="background:var(--accent-soft);color:var(--accent-deep);">
+          <span>🎈</span>
+          <span>بالونات الأمنيات</span>
+        </div>
+
+        <h2 class="text-xl font-black mb-1" style="color:var(--text-main);">
+          فرقعي البالونات الستة!
+        </h2>
+
+        <p class="text-xs font-semibold" style="color:var(--text-soft);">
+          كل بالون مخبّي جواه أمنية وكلمة حلوة إلك
+        </p>
+
+      </div>
+
+      <div id="balloon-stage" class="balloon-stage w-full mb-4"></div>
+
+      <div id="balloon-wishes-list" class="space-y-2.5">
+
+        <div id="balloon-empty-hint"
+             class="text-center text-xs font-semibold py-3 px-4 rounded-xl"
+             style="background:rgba(255,255,255,0.8);color:var(--text-soft);border:1px dashed var(--accent-mid);">
+          اضغطي على أي بالون فوق لتنفتحلك أول أمنية ✨
+        </div>
+
+      </div>
+
+      <button id="reset-balloons-btn" type="button"
+              class="hidden mt-4 w-full py-2.5 px-4 rounded-xl text-xs font-extrabold transition active:scale-95 cursor-pointer"
+              style="background:var(--accent-soft);color:var(--accent-deep);border:1px solid var(--accent-mid);">
+        أعيدي تعبئة البالونات من جديد 🎈
+      </button>
+
+    </section>
+
+    <!-- 6. Happiness Jar -->
+    <section class="glass-card rounded-[2rem] p-6 text-center">
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-2"
+           style="background:var(--accent-soft);color:var(--accent-deep);">
+        <span>💊✨</span>
+        <span>مرطبان كبسولات اليوم</span>
+      </div>
+
+      <h2 class="text-xl font-black mb-1" style="color:var(--text-main);">
+        اسحبي كبسولة لطافة!
+      </h2>
+
+      <p class="text-xs font-semibold mb-4" style="color:var(--text-soft);">
+        اضغطي على المرطبان لتنزل لك كبسولة جديدة كل مرة
+      </p>
+
+      <div class="flex justify-center mb-4">
+
+        <button id="capsule-jar-btn" type="button"
+                class="jar-btn focus:outline-none p-2"
+                aria-label="اضغطي على مرطبان كبسولات اليوم">
+
+          <svg class="w-36 h-40 drop-shadow-md"
+               viewBox="0 0 140 160" fill="none"
+               xmlns="http://www.w3.org/2000/svg">
+
+            <rect x="38" y="14" width="64" height="18" rx="7" fill="#bd648c"/>
+            <rect x="44" y="18" width="52" height="5" rx="2.5" fill="rgba(255,255,255,0.5)"/>
+
+            <rect x="42" y="32" width="56" height="12" rx="4"
+                  fill="#fff0f6" stroke="#e9a0bf" stroke-width="2.5"/>
+
+            <path d="M40 44C26 52 22 68 22 86V128C22 140 32 148 44 148H96C108 148 118 140 118 128V86C118 68 114 52 100 44H40Z"
+                  fill="rgba(255,255,255,0.95)" stroke="#e9a0bf" stroke-width="3"/>
+
+            <path d="M34 72C34 62 38 56 44 52"
+                  stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+
+            <rect x="38" y="114" width="26" height="13" rx="6.5"
+                  transform="rotate(-14 38 114)" fill="#f6b8d1"/>
+
+            <rect x="70" y="118" width="26" height="13" rx="6.5"
+                  transform="rotate(18 70 118)" fill="#bd648c"/>
+
+            <rect x="52" y="96" width="26" height="13" rx="6.5"
+                  transform="rotate(8 52 96)" fill="#e9a0bf"/>
+
+            <rect x="34" y="94" width="24" height="12" rx="6"
+                  transform="rotate(24 34 94)" fill="#ffffff" stroke="#f6b8d1"/>
+
+            <rect x="78" y="92" width="24" height="12" rx="6"
+                  transform="rotate(-22 78 92)" fill="#f6b8d1"/>
+
+            <rect x="56" y="126" width="26" height="13" rx="6.5"
+                  transform="rotate(-6 56 126)" fill="#fce1ec"/>
+
+            <rect x="38" y="66" width="64" height="22" rx="11"
+                  fill="#fff0f6" stroke="#f6b8d1" stroke-width="1.5"/>
+
+            <text x="70" y="81" text-anchor="middle"
+                  font-size="11" font-weight="800"
+                  fill="#bd648c" font-family="Cairo, sans-serif">
+              كبسولة يومك
+            </text>
+
+          </svg>
+
+        </button>
+
+      </div>
+
+      <div id="capsule-output"
+           class="min-h-[72px] flex items-center justify-center px-2">
+
+        <div class="capsule-pill">
+          <span class="capsule-dot"></span>
+          <span>اضغطي على المرطبان لتطلع أول كبسولة 🎀</span>
+        </div>
+
+      </div>
+
+      <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-white shadow-sm border"
+           style="border-color:var(--card-border);color:var(--text-soft);">
+
+        <span>الكبسولات المفتوحة:</span>
+
+        <span id="capsule-counter" class="font-black text-sm"
+              style="color:var(--accent-deep);">0</span>
+
+        <span>✨</span>
+
+      </div>
+
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="glass-card rounded-[2rem] p-5 text-center">
+
+      <div class="flex items-center justify-center gap-3 mb-3 text-xl">
+        <span>🖤</span>
+        <span>🎀</span>
+        <span>🤍</span>
+      </div>
+
+      <p class="text-xs font-extrabold mb-2"
+         style="color:var(--text-main);">
+        تفاصيل صغيرة صُنعت بمحبة
+      </p>
+
+      <div class="flex items-center justify-center gap-2 mb-3">
+        <span class="w-8 h-1 rounded-full" style="background:#242126;"></span>
+        <span class="w-8 h-1 rounded-full" style="background:#e9a0bf;"></span>
+        <span class="w-8 h-1 rounded-full" style="background:#ffffff;border:1px solid #e9a0bf;"></span>
+      </div>
+
+      <p class="text-[11px] font-semibold"
+         style="color:var(--text-soft);">
+        صُنعت خصيصاً لعيد ميلاد ننوووش 🎀
+      </p>
+
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- 0. Background Floating Sparkles ---
+
+      const floatersContainer = document.getElementById('bg-floaters');
+      const floaterSymbols = ['✨', '🌸', '🎀', '⭐', '🫧'];
+
+      for (let i = 0; i < 14; i++) {
+        const span = document.createElement('span');
+
+        span.className = 'floater';
+        span.textContent = floaterSymbols[i % floaterSymbols.length];
+        span.style.left = Math.random() * 96 + '%';
+        span.style.fontSize = (14 + Math.random() * 14) + 'px';
+        span.style.animationDuration = (9 + Math.random() * 10) + 's';
+        span.style.animationDelay = (-Math.random() * 12) + 's';
+
+        floatersContainer.appendChild(span);
+      }
+
+      // --- 1. Confetti Canvas Engine ---
+
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let confettiParticles = [];
+      let confettiRafId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function launchConfetti(count) {
+
+        const palette = [
+          '#e9a0bf',
+          '#bd648c',
+          '#f6b8d1',
+          '#ffffff',
+          '#242126',
+          '#fce1ec',
+          '#d6a7b9'
+        ];
+
+        const originX = canvas.width * 0.5;
+        const originY = canvas.height * 0.35;
+
+        for (let i = 0; i < count; i++) {
+
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * 9;
+
+          confettiParticles.push({
+            x: originX + (Math.random() - 0.5) * 140,
+            y: originY + (Math.random() - 0.5) * 60,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 4.5,
+            size: 5 + Math.random() * 6,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            rotation: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 12,
+            life: 1,
+            decay: 0.008 + Math.random() * 0.01
+          });
+        }
+
+        if (!confettiRafId) {
+          animateConfetti();
+        }
+      }
+
+      function animateConfetti() {
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        confettiParticles = confettiParticles.filter(function (p) {
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22;
+          p.rotation += p.rotSpeed;
+          p.life -= p.decay;
+
+          if (p.life <= 0) return false;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+          ctx.restore();
+
+          return true;
+        });
+
+        if (confettiParticles.length > 0) {
+          confettiRafId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiRafId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      // --- 2. Opening Gift Box ---
+
+      const giftOverlay = document.getElementById('gift-overlay');
+      const openGiftBtn = document.getElementById('open-gift-btn');
+      const openGiftCta = document.getElementById('open-gift-cta');
+      const mainContent = document.getElementById('main-content');
+
+      let giftOpened = false;
+
+      function handleOpenGift() {
+
+        if (giftOpened) return;
+
+        giftOpened = true;
+
+        openGiftBtn.classList.remove('gift-bounce');
+        openGiftBtn.classList.add('gift-open-burst');
+
+        launchConfetti(110);
+
+        setTimeout(function () {
+          giftOverlay.classList.add('hidden-overlay');
+          mainContent.classList.remove('opacity-0', 'translate-y-4');
+        }, 380);
+      }
+
+      openGiftBtn.addEventListener('click', handleOpenGift);
+      openGiftCta.addEventListener('click', handleOpenGift);
+
+      // --- 3. Interactive Birthday Cake Candles ---
+
+      const candleBtns = Array.prototype.slice.call(
+        document.querySelectorAll('.candle-btn')
+      );
+
+      const candlesLeftEl = document.getElementById('candles-left');
+      const cakeWishMsg = document.getElementById('cake-wish-msg');
+      const relightBtn = document.getElementById('relight-btn');
+
+      function updateCandlesCount() {
+
+        const remaining = candleBtns.filter(function (btn) {
+          return !btn.classList.contains('blown');
+        }).length;
+
+        candlesLeftEl.textContent = String(remaining);
+
+        if (remaining === 0) {
+
+          cakeWishMsg.classList.remove('hidden');
+          relightBtn.classList.remove('hidden');
+
+          launchConfetti(90);
+
+        } else {
+
+          cakeWishMsg.classList.add('hidden');
+          relightBtn.classList.add('hidden');
+
+        }
+      }
+
+      candleBtns.forEach(function (btn) {
+
+        btn.addEventListener('click', function () {
+
+          if (btn.classList.contains('blown')) return;
+
+          btn.classList.add('blown');
+
+          const smoke = document.createElement('span');
+          smoke.className = 'smoke-puff';
+
+          btn.appendChild(smoke);
+
+          setTimeout(function () {
+            if (smoke.parentNode) {
+              smoke.parentNode.removeChild(smoke);
+            }
+          }, 950);
+
+          launchConfetti(28);
+          updateCandlesCount();
+
+        });
+
+      });
+
+      relightBtn.addEventListener('click', function () {
+
+        candleBtns.forEach(function (btn) {
+          btn.classList.remove('blown');
+        });
+
+        updateCandlesCount();
+
+      });
+
+      // --- 4. Interactive Wish Balloons ---
+
+      const balloonData = [
+
+        {
+          emoji: '🎀',
+          color: '#f6b8d1',
+          left: '4%',
+          top: '10%',
+          delay: '0s',
+          wish: 'إن شاء الله سنة جديدة مليانة هدوء وراحة بال وفرح ما بيخلص 🌸'
+        },
+
+        {
+          emoji: '✨',
+          color: '#bd648c',
+          left: '36%',
+          top: '6%',
+          delay: '-0.7s',
+          wish: 'شخصيتك الهادية وأسلوبك الرايق بيخلّوا أي حكي معك أروق بكتير 💫'
+        },
+
+        {
+          emoji: '🎂',
+          color: '#e9a0bf',
+          left: '68%',
+          top: '12%',
+          delay: '-1.3s',
+          wish: 'كل عام وإنتي بألف خير، وإن شاء الله أعلى العلامات والتوفيق بكل خطوة 🎓'
+        },
+
+        {
+          emoji: '🌸',
+          color: '#fce1ec',
+          left: '12%',
+          top: '48%',
+          delay: '-1.9s',
+          wish: 'ضحكتك وطاقتك الحلوة بتستاهل كل شي جميل بهالدنيا 🎈'
+        },
+
+        {
+          emoji: '👑',
+          color: '#ffffff',
+          left: '46%',
+          top: '52%',
+          delay: '-1.1s',
+          wish: 'مبسوط كتير إني عرفت إنسانة ذوق ولطيفة ومتفردة متلك 👑'
+        },
+
+        {
+          emoji: '🌟',
+          color: '#e9a0bf',
+          left: '76%',
+          top: '46%',
+          delay: '-2.3s',
+          wish: 'يا رب تتحقق كل أمنياتك هالسنة وتكون أيامك كلها أخبار بتفرّح 🌟'
+        }
+
+      ];
+
+      const balloonStage = document.getElementById('balloon-stage');
+      const balloonWishesList = document.getElementById('balloon-wishes-list');
+      const balloonEmptyHint = document.getElementById('balloon-empty-hint');
+      const resetBalloonsBtn = document.getElementById('reset-balloons-btn');
+
+      let poppedCount = 0;
+
+      function renderBalloons() {
+
+        balloonStage.innerHTML = '';
+        balloonWishesList.innerHTML = '';
+
+        balloonWishesList.appendChild(balloonEmptyHint);
+
+        balloonEmptyHint.classList.remove('hidden');
+        resetBalloonsBtn.classList.add('hidden');
+
+        poppedCount = 0;
+
+        balloonData.forEach(function (b, idx) {
+
+          const btn = document.createElement('button');
+
+          btn.type = 'button';
+          btn.className = 'wish-balloon focus:outline-none';
+          btn.style.left = b.left;
+          btn.style.top = b.top;
+          btn.style.animationDelay = b.delay;
+
+          btn.setAttribute('aria-label', 'بالون أمنية ' + (idx + 1));
+
+          btn.innerHTML =
+            '<div class="balloon-body" style="background:' + b.color + ';">' +
+            b.emoji +
+            '</div>' +
+            '<div class="balloon-string"></div>';
+
+          btn.addEventListener('click', function () {
+
+            if (btn.classList.contains('popped')) return;
+
+            btn.classList.add('popped');
+
+            poppedCount++;
+
+            launchConfetti(34);
+
+            balloonEmptyHint.classList.add('hidden');
+
+            const card = document.createElement('div');
+
+            card.className =
+              'p-3.5 rounded-2xl text-xs sm:text-sm font-bold leading-relaxed flex items-start gap-2.5 shadow-sm';
+
+            card.style.background = 'rgba(255,250,252,0.98)';
+            card.style.border = '1.5px solid var(--accent-mid)';
+            card.style.color = 'var(--text-main)';
+            card.style.animation =
+              'capsuleDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1)';
+
+            card.innerHTML =
+              '<span class="text-base shrink-0">' +
+              b.emoji +
+              '</span><span>' +
+              b.wish +
+              '</span>';
+
+            balloonWishesList.prepend(card);
+
+            if (poppedCount === balloonData.length) {
+
+              resetBalloonsBtn.classList.remove('hidden');
+
+              launchConfetti(95);
+
+            }
+
+          });
+
+          balloonStage.appendChild(btn);
+
+        });
+
+      }
+
+      resetBalloonsBtn.addEventListener('click', renderBalloons);
+
+      renderBalloons();
+
+      // --- 5. Happiness Jar / Daily Capsules ---
+
+      const capsules = [
+
+        'أحلى شي فيكِ إنك طبيعية ورايقة من غير أي تصنّع 🌸',
+
+        'كبسولة تذكير: اليوم يومك، انبسطي ودللي حالك قد ما بتقدري 🍰',
+
+        'حتى ردودك المختصرة إلها طابع لطيف ومميز بيضحّك 😄✨',
+
+        'تستاهلي سنة جديدة كلّها أخبار حلوة وناس تقدر لطافتك 🎀',
+
+        'جد وجودك بالكلام بيغيّر المود للأحلى وبيريّح البال 💫',
+
+        'كبسولة حظ: إن شاء الله كل أمنية ببالك اليوم تصير حقيقة قريباً 🍀',
+
+        'طبعك الهادي وذوقك بالحكي شغلة نادرة وحلوة كتير 👑',
+
+        'لا تنسي تبتسمي اليوم.. الابتسامة بتليقلك أكتر شي 🎈'
+
+      ];
+
+      const capsuleJarBtn = document.getElementById('capsule-jar-btn');
+      const capsuleOutput = document.getElementById('capsule-output');
+      const capsuleCounter = document.getElementById('capsule-counter');
+
+      let capsuleCount = 0;
+      let lastCapsuleIdx = -1;
+
+      capsuleJarBtn.addEventListener('click', function () {
+
+        capsuleCount++;
+
+        capsuleCounter.textContent = String(capsuleCount);
+
+        capsuleJarBtn.classList.remove('jar-shake');
+
+        void capsuleJarBtn.offsetWidth;
+
+        capsuleJarBtn.classList.add('jar-shake');
+
+        let idx = Math.floor(Math.random() * capsules.length);
+
+        if (idx === lastCapsuleIdx && capsules.length > 1) {
+          idx = (idx + 1) % capsules.length;
+        }
+
+        lastCapsuleIdx = idx;
+
+        capsuleOutput.innerHTML =
+          '<div class="capsule-pill">' +
+          '<span class="capsule-dot"></span>' +
+          '<span>' + capsules[idx] + '</span>' +
+          '</div>';
+
+        if (capsuleCount % 3 === 0) {
+          launchConfetti(45);
+        }
+
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
